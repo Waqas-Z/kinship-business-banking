@@ -7,7 +7,7 @@
 - **Product:** a public website with login, a separate admin portal, a public API for a fictional identity-check partner, and an AI chatbot on AWS Bedrock
 - **Data:** structured account and application records, and unstructured identity documents and chatbot transcripts
 - **Tools:** Jira KBB, Confluence KBB, draw.io, GitHub Waqas-Z/kinship-business-banking
-- **Security framework:** [not set yet]
+- **Security framework:** OWASP ASVS 5.0
 - **Current phase:** plan
 
 ## Company story
