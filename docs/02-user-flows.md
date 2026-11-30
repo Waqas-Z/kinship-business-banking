@@ -44,3 +44,20 @@ flowchart TD
   created --> tell[That business sees an open account]
   choice -->|refuse| refused[No account is created]
 ```
+
+## Public website login
+
+Feature: KBB-22. The owner and the spouse sign in on the public website. Staff sign in on the admin portal, which is a separate feature. There is no page for creating a new login. Metalwharf Grocers and Canada Circle Lettings both follow this flow. The owner and the spouse of one business both land on that same business.
+```mermaid
+flowchart TD
+  open[Open the public website] --> form[Enter email and password]
+  form -->|wrong password or unknown email| same[Stay signed out. One message. It does not say which part was wrong]
+  same --> form
+  form -->|many failures for one account| slowed[The next attempt is slowed or temporarily locked]
+  form -->|correct password| own[See only this business]
+  own -->|open the other business| denied[Access denied. The attempt is logged]
+  own -->|open the admin portal| denied
+  own --> out[Sign out]
+  out --> gone[The session is finished. The next page asks for sign-in again]
+  ```
+  
