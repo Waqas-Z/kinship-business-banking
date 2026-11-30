@@ -1,0 +1,46 @@
+# User flows — Apply for a business account
+
+Core feature: KBB-21. First version only. The chatbot and the partner API are later, so they are not in these flows.
+
+An approval creates one pretend account record for that business. The record shows the business name and the monthly fee. It has no balance and no link to a real bank. A refusal creates no account.
+
+## Customer
+
+The owner starts the application. The spouse uses a separate login and can see that same application and, after approval, that same account.
+
+```mermaid
+flowchart TD
+  open[Open the public website] --> signin[Sign in]
+  signin -->|wrong password| signedout[Stay signed out. The message does not say which part was wrong]
+  signedout --> signin
+  signin -->|correct password| own[See only this business]
+  own -->|open the other business| denied[Access denied. The attempt is logged]
+  own -->|open the admin portal| denied
+  own -->|owner starts the application| upload[Upload this business's identity documents]
+  upload -->|upload fails| notstored[The document is not stored. Try again]
+  notstored --> upload
+  upload -->|upload succeeds| waiting[The application waits for staff]
+  own -->|spouse views the application| waiting
+  own -->|spouse tries to start a second business| denied
+  waiting --> decision{Staff decision}
+  decision -->|approved| account[One account record is created for this business]
+  account --> openacct[The owner and the spouse see the open account]
+  decision -->|refused| noacct[No account is created]
+```
+
+## Staff
+
+Staff do this job on the admin portal. They see one business at a time.
+
+```mermaid
+flowchart TD
+  portal[Open the admin portal] --> staffin[Staff signs in]
+  staffin -->|wrong password| staffout[Stay signed out]
+  staffout --> staffin
+  staffin -->|correct password| one[Open one business]
+  one -->|try to show both businesses on one screen| separate[The screen shows one business only]
+  one --> choice{Approve or refuse}
+  choice -->|approve| created[Create one account record for that business only]
+  created --> tell[That business sees an open account]
+  choice -->|refuse| refused[No account is created]
+```
