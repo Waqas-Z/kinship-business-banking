@@ -1,6 +1,6 @@
 # Requirements — Apply for a business account
 
-Core feature: KBB-21. The Jira column stays empty until the tickets exist.
+Core feature: KBB-21. The Jira column lists the ticket where one was created.
 
 | ID | Type | Requirement | Feature | Source | How it's tested | Jira |
 |---|---|---|---|---|---|---|
