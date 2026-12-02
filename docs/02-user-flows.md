@@ -60,4 +60,17 @@ flowchart TD
   own --> out[Sign out]
   out --> gone[The session is finished. The next page asks for sign-in again]
   ```
-  
+  ## Identity document upload
+
+Feature: KBB-23. The owner uploads an identity document for that owner's own application. The spouse can open that same document and cannot upload one. Staff review of documents is a later feature. Metalwharf Grocers and Canada Circle Lettings both follow this flow.
+```mermaid
+flowchart TD
+  own[Signed in, seeing only this business] --> choose[The owner chooses an identity document for this application]
+  choose -->|upload fails| none[The document is not stored. Try again]
+  none --> choose
+  choose -->|upload succeeds| stored[The document is stored on this application only]
+  stored --> view[The owner and the spouse can open that document]
+  view -->|the spouse tries to upload| denied[Access denied. The attempt is logged]
+  view -->|open the other business's document| denied
+  view -->|no signed-in session| closed[The document cannot be opened]
+  ```
