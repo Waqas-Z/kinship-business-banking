@@ -84,4 +84,16 @@ flowchart TD
   status -->|open the other business| denied
   status -->|the spouse tries to approve| denied
   ```
-  
+
+  ## Admin portal review
+
+Feature: KBB-25. Staff sign in on the admin portal, open one business, and approve or refuse that application. They cannot see both businesses on one screen, and they cannot use the staff session as a customer. Metalwharf Grocers and Canada Circle Lettings both follow this flow.
+
+```mermaid
+flowchart TD
+  portal[Staff signs in on the admin portal] --> one[Open one business]
+  one -->|approve| created[One account record is created for that business only]
+  one -->|refuse| none[No account is created]
+  one -->|ask for both businesses on one screen| single[The server returns one business only. The attempt is logged]
+  one -->|use the staff session as a customer| denied[Access denied. The attempt is logged]
+  ```
