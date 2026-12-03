@@ -74,3 +74,14 @@ flowchart TD
   view -->|open the other business's document| denied
   view -->|no signed-in session| closed[The document cannot be opened]
   ```
+  ## Spouse access for the same business
+
+Feature: KBB-24. The spouse has a separate login and can open that same business's application and see its status. The spouse cannot start an application, approve one, or open the other business. Metalwharf Grocers and Canada Circle Lettings both follow this flow.
+```mermaid
+flowchart TD
+  own[Signed in as the spouse, seeing only this business] --> status[The spouse opens this business's application and sees its status]
+  status -->|the spouse tries to start an application| denied[Access denied. The attempt is logged]
+  status -->|open the other business| denied
+  status -->|the spouse tries to approve| denied
+  ```
+  
