@@ -97,3 +97,15 @@ flowchart TD
   one -->|ask for both businesses on one screen| single[The server returns one business only. The attempt is logged]
   one -->|use the staff session as a customer| denied[Access denied. The attempt is logged]
   ```
+
+  ## One business can never see the other's records
+
+Feature: KBB-26. A signed-in user can open that user's own business only. The server uses the organisation from the signed-in session. An ID sent by the browser does not choose the business. This applies to the application, the identity document, and the account. Metalwharf Grocers and Canada Circle Lettings both follow this flow.
+
+```mermaid
+flowchart TD
+  own[Signed in, seeing only this business] --> records[Open this business's application, document, and account]
+  records -->|request the other business by its ID| denied[Access denied. The attempt is logged]
+  records -->|send the other organisation ID from the browser| session[The server uses the signed-in organisation. The other business is not returned]
+  ```
+
