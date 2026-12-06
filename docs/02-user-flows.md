@@ -109,3 +109,15 @@ flowchart TD
   records -->|send the other organisation ID from the browser| session[The server uses the signed-in organisation. The other business is not returned]
   ```
 
+## Security events logged as JSON
+
+Feature: KBB-27. A sign-in that succeeds, a sign-in that fails, and an access denial are each written as one JSON event. The password is never written. A customer cannot open the log. Metalwharf Grocers and Canada Circle Lettings both follow this flow.
+
+```mermaid
+flowchart TD
+  act[Sign in, or open a page the session cannot open] --> log[One JSON event is written]
+  log -->|sign-in succeeds| ok[The event says sign-in succeeded. The password is absent]
+  log -->|sign-in fails| bad[The event says sign-in failed. The password is absent]
+  log -->|access denied| denied[The event says access denied. The password is absent]
+  log -->|a customer opens the log| closed[Access denied. The attempt is logged]
+```
