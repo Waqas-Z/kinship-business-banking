@@ -1,5 +1,6 @@
 # Architecture
 Change on 2026-12-07: this diagram is the production design. Deployment profiles are added below. The diagram is unchanged.
+Superseded on 2026-12-07 by docs/06-architecture-v2.md. This file remains the version 1 diagram and the deployment profiles.
 
 First version, plus the two later parts. An arrow is allowed only where it is drawn. The API returns one organisation's records at a time.
 
