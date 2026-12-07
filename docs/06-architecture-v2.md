@@ -110,12 +110,12 @@ The profiles are the ones agreed on 7 December 2026 and written in version 1. Pr
 
 ## Decisions this version relies on
 
-These are already recorded, or are stated here so they can be copied into decisions.md. None of them replaces the 30 November stack decision.
+These are recorded in decisions.md, except the open row below. None of them replaces the 30 November stack decision.
 
 | Decision | Status |
 | --- | --- |
-| The API is the agreed FastAPI container. No second container platform. | Stated here. To be copied into decisions.md. |
-| The API orchestrates chat. The model is not called from the browser. | Stated here. To be copied into decisions.md. |
+| The API is the agreed FastAPI container. No second container platform. | Recorded on 7 December 2026. |
+| The API orchestrates chat. The model is not called from the browser. | Recorded on 7 December 2026. |
 | The vector store and the model region are not chosen. | Open. |
 | The chatbot is in the design and is not built. | Recorded on 7 December 2026. |
 
