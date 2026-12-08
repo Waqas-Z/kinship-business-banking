@@ -91,7 +91,7 @@ flowchart TD
   style bedrock fill:#f4f4f5,stroke:#334155,color:#0f172a
 ```
 
-Red dashed groups are trust boundaries. The full diagram is in [docs/04-architecture.md](docs/04-architecture.md).
+Red dashed groups are trust boundaries. The current design is in [docs/06-architecture-v2.md](docs/06-architecture-v2.md). The version 1 diagram and the deployment profiles remain in [docs/04-architecture.md](docs/04-architecture.md).
 
 ## Technology
 
@@ -215,7 +215,8 @@ The table is [docs/03-requirements.md](docs/03-requirements.md).
 | docs/01-product.md | Product and permissions |
 | docs/02-user-flows.md | Flows |
 | docs/03-requirements.md | Requirements and tests |
-| docs/04-architecture.md | Production diagram and deployment profiles |
+| docs/06-architecture-v2.md | Current design: trust boundaries, the assistant flow, and data classification |
+| docs/04-architecture.md | Version 1 diagram and deployment profiles |
 | docs/05-data-model.md | Data model. Every customer table links to the organisation |
 
 ## Status
