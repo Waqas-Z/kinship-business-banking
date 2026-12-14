@@ -5,7 +5,7 @@ A fictional business-account service for a family-run business. The owner applie
 Designed for production, built by me, deployed on demand for demonstration.
 
 ![Status: design](https://img.shields.io/badge/status-design-lightgrey)
-![Cloud: AWS](https://img.shields.io/badge/cloud-AWS-lightgrey)
+![Cloud: AWS eu-west-2](https://img.shields.io/badge/cloud-AWS%20eu--west--2-lightgrey)
 ![Platform: FastAPI](https://img.shields.io/badge/platform-FastAPI-lightgrey)
 ![IaC: Terraform not applied](https://img.shields.io/badge/IaC-Terraform%20not%20applied-lightgrey)
 

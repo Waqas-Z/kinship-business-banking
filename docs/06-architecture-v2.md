@@ -2,7 +2,9 @@
 
 Change on 2026-12-07. Version 1 in docs/04-architecture.md remains. This file does not delete it. Version 2 adds trust boundaries, the AI zone, data classification, and the deployment profiles already agreed.
 
-The diagram in version 1 is unchanged. The stack is unchanged: Python, FastAPI, Postgres, a simple web front end, and Docker Compose. The chatbot is in the design and is not built. Production is documented and is not applied. No AWS region is chosen. No Terraform has been applied.
+Change history: 2026-12-14 — recorded AWS eu-west-2 (London) for customer data and the app; Bedrock chat and embeddings stay in eu-west-2 with no cross-region inference; chat history and knowledge-base entries retained 90 days then deleted (reviewed before any real personal data).
+
+The diagram in version 1 is unchanged. The stack is unchanged: Python, FastAPI, Postgres, a simple web front end, and Docker Compose. The chatbot is in the design and is not built. Production is documented and is not applied. Customer data and the app run in AWS eu-west-2 (London). No Terraform has been applied.
 
 ## Level 0
 
@@ -78,8 +80,8 @@ Version 1 already holds organisation, login, application, identity document, acc
 
 | Entity | Owner | Classification | Organisation key | Retention |
 | --- | --- | --- | --- | --- |
-| Knowledge-base entry | The organisation | Sensitive. It may quote an identity document. | Required. Set by the server. | Not agreed. |
-| Chat history | The organisation | Sensitive. It may contain a customer's question. | Required. Set by the server. | Not agreed. |
+| Knowledge-base entry | The organisation | Sensitive. It may quote an identity document. | Required. Set by the server. | 90 days, then deleted. Reviewed before any real personal data. |
+| Chat history | The organisation | Sensitive. It may contain a customer's question. | Required. Set by the server. | 90 days, then deleted. Reviewed before any real personal data. |
 
 ## Trust boundaries
 
@@ -88,7 +90,7 @@ Version 1 already holds organisation, login, application, identity document, acc
 | Sign-in request | Browser | API | The session supplies the organisation and the role. |
 | Record read | API | Database | The query names the session organisation. |
 | Document read | API | File store | The same organisation check. A missing session returns nothing. |
-| Model call, not built | API | Bedrock | The call carries this organisation's context only. |
+| Model call, not built | API | Bedrock | The call carries this organisation's context only. Chat and embeddings stay in eu-west-2; no cross-region inference. |
 | Retrieval, not built | API | Knowledge base | The server sets the organisation filter. |
 | Ingestion, not built | File store | Knowledge base | A document is indexed for its own organisation only. |
 
@@ -110,18 +112,17 @@ The profiles are the ones agreed on 7 December 2026 and written in version 1. Pr
 
 ## Decisions this version relies on
 
-These are recorded in decisions.md, except the open row below. None of them replaces the 30 November stack decision.
+These are recorded in decisions.md. None of them replaces the 30 November stack decision.
 
 | Decision | Status |
 | --- | --- |
 | The API is the agreed FastAPI container. No second container platform. | Recorded on 7 December 2026. |
 | The API orchestrates chat. The model is not called from the browser. | Recorded on 7 December 2026. |
-| The vector store and the model region are not chosen. | Open. |
+| Customer data and the app run in AWS eu-west-2 (London). | Recorded on 14 December 2026. |
+| Chat and embeddings use Amazon Bedrock models that stay in eu-west-2; no cross-region inference. | Recorded on 14 December 2026. |
+| Chat history and knowledge-base entries are kept for 90 days then deleted. Retention is reviewed before any real personal data. | Recorded on 14 December 2026. |
 | The chatbot is in the design and is not built. | Recorded on 7 December 2026. |
 
 ## Questions
 
-1. Which AWS region holds the data? None is chosen.
-2. Can the chosen model and embeddings run in that region without sending prompts or documents to another region?
-3. How long are chat history and knowledge-base entries kept?
-4. The chatbot remains a later build unless that decision is changed.
+1. The chatbot remains a later build unless that decision is changed.
