@@ -4,6 +4,9 @@ Every important decision, newest first. Colleagues read this before they work.
 
 | Date | Decision | Decided by | Why |
 | --- | --- | --- | --- |
+| 2026-12-14 | Customer data and the app run in AWS eu-west-2 (London). | Waqas, security engineer | UK demo customers and a UK residency story. |
+| 2026-12-14 | Chat and embeddings use Amazon Bedrock models that stay in eu-west-2; no cross-region inference. | Waqas, security engineer | Data residency; matches “data stays with us.” |
+| 2026-12-14 | Chat history and knowledge-base entries are kept for 90 days then deleted. Retention is reviewed before any real personal data. | Waqas, security engineer | Enough for demo and investigation, not forever. |
 | 2026-12-14 | Staff admin portal sign-in requires MFA (multi-factor authentication). Signed-in sessions end after 2 minutes with no activity. | Waqas, security engineer | Course login example controls for Kinship (SR-10 / KBB-55, SR-11 / KBB-56). |
 | 2026-12-07 | The API is the agreed FastAPI container. No second container platform. | Waqas, security engineer | Version 2 keeps the 30 November stack. The API is that container. |
 | 2026-12-07 | The API orchestrates chat. The model is not called from the browser. | Waqas, security engineer | The browser must not call Bedrock. The API is the only path, and only when the chatbot is built. |
