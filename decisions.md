@@ -4,6 +4,7 @@ Every important decision, newest first. Colleagues read this before they work.
 
 | Date | Decision | Decided by | Why |
 | --- | --- | --- | --- |
+| 2026-12-14 | Staff admin portal sign-in requires MFA (multi-factor authentication). Signed-in sessions end after 2 minutes with no activity. | Waqas, security engineer | Course login example controls for Kinship (SR-10 / KBB-55, SR-11 / KBB-56). |
 | 2026-12-07 | The API is the agreed FastAPI container. No second container platform. | Waqas, security engineer | Version 2 keeps the 30 November stack. The API is that container. |
 | 2026-12-07 | The API orchestrates chat. The model is not called from the browser. | Waqas, security engineer | The browser must not call Bedrock. The API is the only path, and only when the chatbot is built. |
 | 2026-12-07 | Production is the design of record and is not applied. A demo uses that same design, in one account, at a small size, and is destroyed after the demo. Authentication, authorisation, organisation separation, encryption, audit logging, least privilege, and secrets are the same in every profile. | Waqas, security engineer | The live session changed the approach. One production design is deployed on demand for demonstration. |
