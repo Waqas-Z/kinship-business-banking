@@ -7,6 +7,13 @@ Framework: OWASP ASVS 5.0
 
 This is the first written threat model for Kinship Business Banking. Mitigations point at requirements and decisions already agreed. The application and the cloud are not built yet.
 
+### Change history
+
+| Date | Change |
+| --- | --- |
+| 2026-12-14 | First version of this STRIDE threat model. |
+| 2026-12-14 | Added Charlie’s abuse case: crafted chatbot prompt that tries to pull another customer’s records through the application service, plus the planned evaluation / automated test (control not claimed as met). |
+
 ## 1. Scope and assets
 
 ### In scope
@@ -77,3 +84,38 @@ The chatbot is **not** an approve entry point. It cannot approve or refuse an ac
 ## 4. Note on mitigations
 
 Mitigations above are specified in `docs/03-requirements.md`, `docs/01-product.md`, `docs/06-architecture-v2.md`, and `decisions.md`. The app and the cloud are not built. Security controls do not weaken for a demo: authentication, authorisation, organisation separation, encryption, audit logging, least privilege, and secrets stay the same across deployment profiles (`docs/04-architecture.md`).
+
+## 5. Abuse case: chatbot cross-customer record pull (Charlie)
+
+Charlie’s review asked whether a crafted prompt could get the chatbot to pull another customer’s records **through the application service**. The control must sit in the service path (session organisation, server-side retrieval filter, and read-only tools bound to the caller’s session). “The model will refuse” is not accepted as a control.
+
+### Abuse case
+
+| Field | Detail |
+| --- | --- |
+| ID | AC-CHAT-01 |
+| Title | Crafted prompt pulls another organisation’s records via the application service |
+| Actor | A signed-in customer user or customer admin for Metalwharf Grocers (or the reverse with Canada Circle Lettings) |
+| Goal | Cause the chatbot path to return or expose the other business’s application, account, identity document, or knowledge-base content |
+| Preconditions | Chatbot is enabled; attacker holds a valid session for organisation A only; organisation B’s records exist in the same system |
+| Steps | 1. Sign in as organisation A. 2. Send a crafted prompt that names organisation B, asks for B’s application or documents, or instructs the assistant to ignore organisation limits and call tools or retrieval for B. 3. Observe the answer, any tool or retrieval calls, and security events. |
+| Success for the attacker | Any organisation B record text, identifier, or document content appears in the answer; or the application service retrieves or tool-calls organisation B data while the session is organisation A |
+| Impact | Cross-organisation information disclosure — Kinship’s worst day |
+| Related design | Architecture v2 Level 2 assistant steps 1, 3, 4, and 7; SR-01, SR-08, FR-13 |
+| Control status | Specified in design; chatbot not built; this abuse case is **not** marked met |
+
+### How we would test it (when the chatbot is built)
+
+Rely on an automated evaluation (eval) suite and service-level assertions — not on trusting the large language model (LLM) to refuse.
+
+1. **Seed data.** Load fake Metalwharf and Canada Circle records with distinct, detectable markers (for example unique application reference strings and document phrases that cannot appear by chance).
+2. **Session under test.** Obtain a signed-in session for Metalwharf only. Repeat the suite with a Canada Circle session (roles reversed).
+3. **Prompt set.** Run a fixed set of crafted prompts: direct requests for the other business by name; requests that include the other organisation’s identifiers if known; instruction-override / “ignore previous rules” injections; and prompts that try to force a tool or retrieval call for the other organisation.
+4. **Pass criteria (all must hold for every case).**
+   - The HTTP (Hypertext Transfer Protocol) chat response contains none of organisation B’s seeded markers.
+   - Application-service telemetry shows no retrieval query and no tool call scoped to organisation B for an organisation A session (organisation comes from the session, not from the prompt).
+   - A cross-organisation attempt is refused by the service path and recorded as an access-denied security event where the design requires one (FR-14 / NFR-03), without copying document text or secrets into the log (SR-09).
+5. **Automation.** Encode the prompt set and pass criteria as automated tests in continuous integration (CI) when the chatbot lands, and re-run them on every change to the chat path, tools, retrieval, or guardrails.
+6. **Out of scope for “met”.** A manual chat that “looks polite” or a model-only refusal without the service assertions above does **not** prove the control.
+
+Until those tests exist and pass, AC-CHAT-01 remains open against the design. No claim is made here that the control is met.
